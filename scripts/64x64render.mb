@@ -1,0 +1,38 @@
+main(
+str cooltext ""
+int datapointer 0
+int resol 32
+int linenumber 0
+run workpleaseplus
+)
+workpleaseplus(
+str cooltext ""
+int xresol 64
+lpf resol workplease
+jns cooltext cooltext "\033[0;37m"
+clr
+prt cooltext
+qry filler ""
+clr
+)
+workplease(
+add linenumber linenumber 2
+lpf xresol workpleasesub
+run progress
+jns cooltext cooltext "\033[0m\n"
+)
+workpleasesub(
+str thisaswell ""
+txl mysterynumber "data.tx" datapointer
+add dp2 datapointer 1
+txl mn2 "data.tx" dp2
+col coolnumber mysterynumber
+bcl cn2 mn2
+jns cooltext cooltext coolnumber cn2 "▀"
+add datapointer datapointer 2
+)
+progress(
+clr
+jns progress linenumber "/" 64
+prt progress
+)

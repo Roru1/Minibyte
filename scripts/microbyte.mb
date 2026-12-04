@@ -1,0 +1,265 @@
+main(
+str q "\""
+str bopen "["
+str bclose "]"
+str spacer ";"
+int stop 0
+int rompoint 0
+unf stop==1 primary
+)
+tokenize(
+txl romline "data.tx" rompoint
+sac linechars romline
+run setcommand
+len length romline
+int tokenprog 4
+arr inputs []
+arr types []
+sub almost length 1
+str temp ""
+if not length==5 dothething
+idx checkchar linechars 3
+if not checkchar==bopen syntax
+idx checkchar linechars almost
+if not checkchar==bclose syntax
+)
+dothething(
+unf temp==bclose setinput
+)
+setcommand(
+str command ""
+idx temp linechars 0
+jns command command temp
+idx temp linechars 1
+jns command command temp
+idx temp linechars 2
+jns command command temp
+)
+setinput(
+idx othertemp linechars tokenprog
+app types othertemp
+add tokenprog tokenprog 1
+str current ""
+str temp ""
+unf temp==spacer or temp==bclose or tokenprog==length setinputsub
+add tokenprog tokenprog 1
+app inputs current
+)
+setinputsub(
+idx temp linechars tokenprog
+if not temp==spacer hopefullythisworks
+if tokenprog==almost and temp==spacer exception
+)
+hopefullythisworks(
+if not temp==bclose setinputsubsub
+)
+setinputsubsub(
+jns current current temp
+add tokenprog tokenprog 1
+)
+exception(
+add tokenprog tokenprog 1
+)
+
+primary(
+run tokenize
+run execute
+add rompoint rompoint 1
+)
+
+getvala(
+idx a inputs 0
+idx t types 0
+if t=="i" inta
+if t=="v" getvara
+)
+getvara(
+jns asmini "arr a [varmicro" a "]"
+amb asmini
+idx a a 0
+)
+getvalb(
+idx b inputs 1
+idx t types 1
+if t=="i" intb
+if t=="v" getvarb
+)
+getvarb(
+jns asmini "arr b [varmicro" b "]"
+amb asmini
+idx b b 0
+)
+getvalc(
+idx c inputs 2
+idx t types 2
+if t=="i" intc
+if t=="v" getvarc
+)
+getvarc(
+jns asmini "arr c [varmicro" c "]"
+amb asmini
+idx c c 0
+)
+setvar(
+idx a inputs 0
+jns asmini "arr varmicro" a " [ret]"
+amb asmini
+jns asmini "idx varmicro" a " varmicro" a " 0"
+amb asmini
+)
+rta(
+arr ret [a]
+idx ret ret 0
+)
+rtb(
+arr ret [b]
+idx ret ret 0
+)
+rtc(
+arr ret [c]
+idx ret ret 0
+)
+checka(
+int aint a
+if not aint==a wrongval
+)
+checkb(
+int bint b
+if not bint==b wrongval
+)
+checkc(
+int cint c
+if not cint==c wrongval
+)
+inta(
+int a a
+)
+intb(
+int b b
+)
+intc(
+int c c
+)
+wrongval(
+prt "ERROR: non-integer value used for an argument that requires an integer"
+add rompoint rompoint 1
+jns text "line: " rompoint
+end
+)
+nulltype(
+prt "ERROR: invalid value type used"
+add rompoint rompoint 1
+jns text "line: " rompoint
+end
+)
+syntax(
+prt "ERROR: missing argument brackets"
+add rompoint rompoint 1
+jns text "line: " rompoint
+end
+)
+execute(
+jns asmini "run run" command
+amb asmini
+)
+skip(
+add rompoint rompoint 1
+)
+runprt(
+run getvala
+prt a
+)
+runclr(
+clr
+)
+runpoi(
+run getvala
+run checka
+int a a
+sub a a 1
+int rompoint a
+)
+runstp(
+end
+)
+runadd(
+run getvalb
+run getvalc
+run checkb
+run checkc
+add ret b c
+run setvar
+)
+runset(
+run getvalb
+run rtb
+run setvar
+)
+runsub(
+run getvalb
+run getvalc
+run checkb
+run checkc
+sub ret b c
+run setvar
+)
+runqry(
+run getvalb
+qry ret b
+run setvar
+)
+runjns(
+run getvalb
+run getvalc
+jns ret b c
+run setvar
+)
+runeql(
+run getvala
+run getvalb
+if a==b skip
+)
+runint(
+run getvalb
+run rtb
+int ret ret
+run setvar
+)
+runstr(
+run getvalb
+run rtb
+str ret ret
+run setvar
+)
+runrdi(
+run getvalb
+run getvalc
+checkb
+checkc
+rdi ret b c
+run setvar
+)
+runslp(
+run getvala
+run checka
+flt middleman a
+div middleman middleman 1000
+slp 1.0
+)
+rundiv(
+run getvalb
+run getvalc
+checkb
+checkc
+div ret b c
+int ret ret
+run setvar
+)
+runmul(
+run getvalb
+run getvalc
+checkb
+checkc
+mul ret b c
+run setvar
+)

@@ -1,0 +1,49 @@
+main(
+str colorb "\033[0;30m"
+str colord "\033[1;30m"
+str colorw "\033[1;37m"
+str cooltext ""
+str answer ""
+lpf 48 createanswer
+unf cooltext==answer workpleaseplus
+)
+workpleaseplus(
+str cooltext ""
+lpf 32 workplease
+jns cooltext cooltext "\033[0;37m"
+clr
+prt cooltext
+qry filler
+if filler=="stop" end
+)
+workplease(
+lpf 32 workpleasesub
+jns cooltext cooltext "\n"
+)
+workpleasesub(
+rdi mysterynumber 0 2
+if mysterynumber==0 colorwh
+if mysterynumber==1 colorbl
+if mysterynumber==2 colordg
+jns cooltext cooltext c
+)
+createanswer(
+lpf 16 createanswersub
+jns answer answer "\n"
+)
+createanswersub(
+jns answer answer 0
+)
+colorwh(
+jns c colorw "[]"
+)
+colorbl(
+jns c colorb "[]"
+)
+colordg(
+jns c colord "[]"
+)
+end(
+clr
+end
+)

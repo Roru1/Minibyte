@@ -1,0 +1,47 @@
+main(
+arr hxd [0,1,2,3,4,5,6,7,8,9,"A","B","C","D","E","F"]
+unf 1==0 primary
+)
+randomcolor(
+str hexcode "#"
+lpf 6 channel
+jns hexes hexes hexcode "\n"
+col coolcolor hexcode
+jns pixel coolcolor "██"
+)
+channel(
+rdi mysterynumber 0 15
+idx hex hxd mysterynumber
+jns hexcode hexcode hex
+)
+primary(
+str hexes ""
+prt "Loading..."
+run screen
+jns screen screen "\033[0;37m"
+clr
+prt screen
+qry filler ""
+if filler=="stop" end
+if filler=="export" export
+clr
+)
+screen(
+str screen ""
+lpf 32 row
+)
+row(
+lpf 32 pixel
+jns screen screen "\n"
+)
+pixel(
+run randomcolor
+jns screen screen pixel
+)
+end(
+clr
+end
+)
+export(
+txe hexes "data.tx"
+)
