@@ -1,33 +1,41 @@
 main(
-run primary
+unf 1==0 primary
 )
 
 primary(
 clr
+prt "MINIBYTE CALCULATOR"
 prt "1: Addition"
 prt "2: Subtraction"
 prt "3: Multiplication"
 prt "4: Division"
-qry type
+prt "5: More"
+prt "6: End"
+qry type ""
 ctn check ["1","2","3","4"] type 
 iff check request
-iff not check primary
+iff type=="5" no
+iff type=="6" end
 )
 
 request(
 clr
 prt "Enter First Number:"
-qry a
-int a a
+qry a ""
+int ia a
+flt ia ia
+sub da a ia
+if da==0 converta
 clr
 prt "Enter Second Number:"
-qry b
-int b b
-clr
-prt "calculating"
-slp 2
+qry b ""
+int ib b
+flt ib ib
+sub db b ib
+if db==0 convertb
 clr
 run calculate
+qry filler ""
 )
 
 calculate(
@@ -39,25 +47,68 @@ iff type==4 division
 )
 
 addition(
-add c a b
+flt fa a
+flt fb b
+add c fa fb
+int ic c
+sub dc ic c
+if dc==0 convertc
 jns t a " + " b " = " c
 prt t
 )
 
 subtraction(
-sub c a b
+flt fa a
+flt fb b
+sub c fa fb
+int ic c
+sub dc ic c
+if dc==0 convertc
 jns t a " - " b " = " c
 prt t
 )
 
 multiplication(
-mul c a b
+flt fa a
+flt fb b
+mul c fa fb
+int ic c
+sub dc ic c
+if dc==0 convertc
 jns t a " x " b " = " c
 prt t
 )
 
 division(
-div c a b
+flt fa a
+flt fb b
+div c fa fb
+int ic c
+sub dc ic c
+if dc==0 convertc
 jns t a " / " b " = " c
 prt t
+)
+
+converta(
+int a a
+)
+
+convertb(
+int b b
+)
+
+convertc(
+int c c
+)
+
+end(
+clr
+end
+)
+
+no(
+clr
+prt "no"
+slp 1
 )
