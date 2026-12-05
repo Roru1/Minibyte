@@ -344,4 +344,4 @@ if __name__ == "__main__":
     index = 0
     call("main")
     if not NEP:
-        print("PROGRAM ENDED")
+        filler = input("PROGRAM ENDED ")
