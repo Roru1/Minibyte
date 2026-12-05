@@ -1,0 +1,45 @@
+name: Build and Release Minibyte
+
+on:
+  release:
+    types: [published] # Runs automatically whenever you click "Publish release" on GitHub
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            asset_name: minibyte_windows_x64.exe
+            binary_path: dist/minibyte_windows_x64.exe
+          - os: macos-latest
+            asset_name: minibyte_macos_arm64
+            binary_path: dist/minibyte_macos_arm64
+          - os: ubuntu-latest
+            asset_name: minibyte_linux_x64
+            binary_path: dist/minibyte_linux_x64
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install PyInstaller
+        run: pip install pyinstaller
+
+      - name: Build executable
+        run: pyinstaller --onefile --name ${{ matrix.asset_name }} main.py
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.binary_path }}
